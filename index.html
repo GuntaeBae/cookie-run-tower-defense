@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Run Tower Defense</title>
+    <style>
+        body { margin: 0; }
+        canvas { display: block; }
+        #ui {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 200px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .unit-button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #wave-info {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h2>유닛</h2>
+        <div id="jelly-count">젤리: 100</div>
+        <div id="lives-info">목숨: 10</div>
+        <div id="wave-info">웨이브: 0</div>
+        <button class="unit-button" data-unit="gingerbrave">용감한 쿠키 (젤리 50)</button>
+        <button class="unit-button" data-unit="strawberry">딸기맛 쿠키 (젤리 75)</button>
+        <button class="unit-button" data-unit="snowsugar">눈설탕맛 쿠키 (젤리 100)</button>
+        <button id="jelly-farm-button" class="unit-button" data-unit="jellyfarm">젤리 농장 (젤리 100)</button>
+        <div id="wave-timer">다음 웨이브 대기 중...</div>
+    </div>
+    <div id="upgrade-ui" style="display: none; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: rgba(255, 255, 255, 0.95); padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2); min-width: 300px;">
+        <h3 style="margin: 0 0 15px 0; color: #333;">유닛 업그레이드</h3>
+        <div id="upgrade-info" style="margin-bottom: 15px; font-weight: bold; color: #555;">레벨: 1 | 데미지: 1</div>
+        <button id="upgrade-btn" class="unit-button" style="width: auto; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; font-weight: bold;">업그레이드 (50 젤리)</button>
+        <button id="sell-btn" class="unit-button" style="width: auto; padding: 10px 20px; background-color: #FF9800; color: white; border: none; margin-left: 10px; font-weight: bold;">판매</button>
+        <button id="close-upgrade-btn" class="unit-button" style="width: auto; padding: 10px 20px; background-color: #f44336; color: white; border: none; margin-left: 10px; font-weight: bold;">닫기</button>
+    </div>
+    <div id="game-over" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: rgba(0, 0, 0, 0.8); color: white; padding: 40px; border-radius: 10px; text-align: center; z-index: 100;">
+        <h1 style="margin-top: 0;">GAME OVER</h1>
+        <p id="final-wave">웨이브: 0</p>
+        <button id="restart-btn" class="unit-button" style="background-color: #4CAF50; color: white; border: none; font-size: 1.2em; padding: 15px 30px;">다시 시작</button>
+    </div>
+    <script src="https://unpkg.com/three@0.142.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.142.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
